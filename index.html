@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ẩn nhãn AI - Tải và cài đặt</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1c2430;font:17px/1.6 Arial,sans-serif}
+  main{max-width:680px;margin:0 auto;padding:40px 20px 60px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:20px;margin:36px 0 8px}
+  p{margin:0 0 12px}
+  .tai{display:inline-block;margin:16px 0 6px;padding:14px 26px;background:#1557b0;color:#fff;border-radius:6px;font-weight:bold;text-decoration:none}
+  .tai:hover,.tai:focus-visible{background:#0e4390}
+  .nho{color:#566070;font-size:15px}
+  li{margin-bottom:10px}
+  code{background:#e4e8ee;padding:2px 6px;border-radius:4px;font-size:15px}
+  button{font:15px Arial,sans-serif;padding:4px 12px;margin-left:6px;border:1px solid #8a94a3;border-radius:4px;background:#fff;cursor:pointer}
+  .luuy{background:#fff4d6;border:1px solid #e6c667;border-radius:6px;padding:14px 18px;margin-top:36px}
+  .luuy p:last-child{margin:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ẩn nhãn AI</h1>
+  <p>Extension Chrome để ẩn tạm các nhãn AI màu đỏ trên màn hình viewer. Không sửa dữ liệu trên PACS.</p>
+  <a class="tai" href="an-nhan-ai.zip" download>Tải extension (.zip)</a>
+  <p class="nho">Bản 0.3.1, cần Chrome 111 trở lên</p>
+
+  <h2>Cài đặt</h2>
+  <ol>
+    <li>Giải nén file vừa tải, để thư mục <code>an-nhan-ai</code> ở chỗ cố định. Xóa hoặc di chuyển thư mục là extension ngừng chạy.</li>
+    <li>Mở tab mới, dán địa chỉ <code>chrome://extensions</code> <button type="button" id="cp">Sao chép</button></li>
+    <li>Bật <b>Developer mode</b> ở góc trên bên phải.</li>
+    <li>Bấm <b>Load unpacked</b>, chọn thư mục <code>an-nhan-ai</code> có chứa file <code>manifest.json</code>.</li>
+    <li>Mở viewer, nhấn <b>F5</b>. Nút <b>Ẩn nhãn</b> hiện ở góc trên bên phải.</li>
+  </ol>
+
+  <h2>Sử dụng</h2>
+  <ol>
+    <li>Bấm <b>Ẩn nhãn</b>, bấm vào ô vàng quanh nhãn muốn ẩn, rồi bấm <b>Xong</b>.</li>
+    <li>Bấm <b>Hiện lại</b> để khôi phục tất cả.</li>
+  </ol>
+
+  <h2>Cập nhật bản mới</h2>
+  <p>Tải lại file, giải nén đè lên thư mục cũ, bấm mũi tên xoay tròn trên thẻ <b>An nhan AI</b> trong trang extension, rồi nhấn F5 ở viewer.</p>
+
+  <div class="luuy">
+    <p><b>Lưu ý khi đọc ảnh</b></p>
+    <p>Dòng "Đang ẩn N nhãn AI" nghĩa là AI có đánh dấu nhưng đang bị ẩn. Bấm <b>Hiện lại</b> trước khi in hoặc xuất ảnh.</p>
+  </div>
+</main>
+<script>
+  const b = document.getElementById('cp');
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText('chrome://extensions'); b.textContent = 'Đã sao chép'; }
+    catch (e) { b.textContent = 'Hãy gõ tay địa chỉ'; }
+  };
+</script>
+</body>
+</html>
